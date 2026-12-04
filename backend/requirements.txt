@@ -1,0 +1,12 @@
+#Package	 Used for
+fastapi	 #The web framework
+uvicorn[standard]	#The server that runs FastAPI
+sqlalchemy	#ORM, talks to PostgreSQL using Python classes
+alembic	#Database migrations (versioned schema changes)
+psycopg[binary]	#The PostgreSQL driver SQLAlchemy uses
+pydantic-settings	#Reads .env into a typed settings object
+email-validator	#Lets Pydantic validate email fields
+argon2-cffi	#Password hashing (your spec requires Argon2)
+pyjwt	#Creating and verifying JWT tokens
+httpx	#Calls the external LLM API (and powers FastAPI's test client)
+pytest	#Test runner
