@@ -181,5 +181,36 @@ cython_debug/
 .cursorindexingignore
 
 # Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
 node_modules/
+dist/
 .env.local
+.env.*.local
+
+# Environment files (keep .env.example)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Project virtual environment
+asmanjas/
+
+# Backend runtime storage, generated audio, and databases
+backend/storage/
+backend/static/uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
