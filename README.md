@@ -1,98 +1,115 @@
 # Asmanjas
 
-**A creative space for writers, readers, and listeners.**
+**An AI-Full-Stack creative platform for writers, readers, and listeners.**
 
-Asmanjas is a full-stack literary, publishing, and audio platform built with **FastAPI + PostgreSQL + SQLAlchemy + Alembic** on the backend and **React 18 + TypeScript + Vite + Tailwind CSS** on the frontend. Authors can write, format, dictate on-device, and publish books; readers can read in realistic desktop two-page spreads or mobile single-page view; listeners can enjoy pre-generated neural audiobooks with synchronized word-by-word highlighting or clone their own voice for 3 hours; and writers can play curated or personal music seamlessly across the Studio and Private Diary.
+Asmanjas is an **AI-full-stack** literary, publishing, translation, and neural audio platform built with **FastAPI + PostgreSQL + SQLAlchemy + Alembic + Google Gemini + Neural TTS** on the backend and **React 18 + TypeScript + Vite + Tailwind CSS + On-Device Whisper** on the frontend. Authors can write, dictate offline in-browser, edit with AI grammar/style/Hindi tools, translate entire books into natural Hindi with live line-by-line pen animation, and publish books and neural audiobooks with custom background music; readers can read in realistic desktop two-page spreads or mobile single-page view; listeners can enjoy pre-generated English and Hindi audiobooks with 60fps word-by-word highlighting or 10-second ephemeral voice cloning; and writers can stream curated, personal, or Spotify music seamlessly across the Studio and Private Diary.
 
 ---
 
 ## Table of Contents
 
-1. [Key Features (A–Z)](#key-features-az)
-2. [System Architecture & Flow Diagrams](#system-architecture--flow-diagrams)
-3. [Tech Stack](#tech-stack)
-4. [Folder Structure](#folder-structure)
-5. [How Core Workflows Function](#how-core-workflows-function)
-6. [Clone & Local Setup Guide](#clone--local-setup-guide)
-7. [Running Tests & Production Build](#running-tests--production-build)
+1. [AI-Full-Stack Capabilities](#ai-full-stack-capabilities)
+2. [Key Features (A–Z)](#key-features-az)
+3. [System Architecture & Flow Diagrams](#system-architecture--flow-diagrams)
+4. [Tech Stack](#tech-stack)
+5. [Folder Structure](#folder-structure)
+6. [How Core Workflows Function](#how-core-workflows-function)
+7. [Clone & Local Setup Guide](#clone--local-setup-guide)
+8. [Running Tests & Production Build](#running-tests--production-build)
+
+---
+
+## AI-Full-Stack Capabilities
+
+| Layer | AI Capability | Implementation |
+| --- | --- | --- |
+| **Book Translation** | Whole-book English → natural literary Hindi (Devanagari) | Google AI Studio (`TRANSLATE_KEY` / `GOOGLE_API_KEY`, Gemini models) with strict Devanagari & index validation, chapter-level streaming, live pen-writing view, and 5s auto-retry for Admin & Pro+ |
+| **Inline AI Editor** | **Fix grammar**, **Improve**, **Convert to Hindi**, **Enhance Hindi** | FastAPI `/api/v1/ai/*` endpoints + `AiSuggestionPanel` word-diff review (Hindi actions gated to Admin & Asmanjas Pro+) |
+| **On-Device Dictation** | Zero-server private voice-to-text typing | `@huggingface/transformers` Whisper running in `src/workers/whisperWorker.ts` |
+| **Neural Audiobooks** | 5 English neural voices + 2 Hindi voices + fallback | `edge-tts` (English + `hi-IN-SwaraNeural` / `hi-IN-MadhurNeural` fallback) & Speechify (`mihika`, `kathan`) |
+| **Voice Cloning** | 10-second ephemeral zero-shot voice cloning | `Reverb-TTS` / `Pocket-TTS` (`HF_TOKEN`) with immediate source deletion & 3h TTL |
+| **AI Discovery** | Personalized book & audiobook recommendations | Genre, reading interaction, and catalog similarity scoring (`/api/v1/recommendations/*`) |
 
 ---
 
 ## Key Features (A–Z)
 
-### 1. Author Writing Studio
-- **Rich-Text Chapter Editor:** Powered by **Tiptap** (`@tiptap/react`) with chapter reordering (`@dnd-kit`), automatic chapter saving, and live word counts.
-- **Book Trim Sizes & Cover Upload:** Authors select a book trim layout (with an in-modal visual reference guide) and upload cover images.
-- **On-Device Voice Dictation:** Browser-based speech-to-text dictation running via `@huggingface/transformers` in a dedicated Web Worker (`src/workers/whisperWorker.ts`) directly into the active chapter.
-- **Opt-In AI Writing Assistant:** Toggleable grammar/improvement suggestions scoped per user/editor session.
-- **Publishing & Listening Configuration:** Authors can enable audiobook narration and choose a default voice (or preview a 10s cloned voice) during submission, or toggle/update listening anytime after publication.
+### 1. Author Writing Studio & AI Writing Tools
+- **Rich-Text Chapter Editor:** Powered by **Tiptap** (`@tiptap/react`) with drag-and-drop chapter reordering (`@dnd-kit`), automatic chapter saving, page themes, and live word/page-range estimates.
+- **Book Trim Sizes & Cover Upload:** Authors choose a trim layout (with an in-modal visual guide) and upload/crop covers (local or Cloudinary).
+- **On-Device Voice Dictation:** Browser-based speech-to-text dictation running via `@huggingface/transformers` in a dedicated Web Worker directly into the active chapter.
+- **4-Button AI Writing Suite:**
+  - **Fix grammar** & **Improve** (available when AI assistance is enabled).
+  - **Convert to Hindi** & **Enhance Hindi** (exclusively for **Admin** and **Asmanjas Pro+** / Studio accounts) available in both the editor toolbar and floating text-selection bubble, with word-diff preview and one-click accept.
+- **Live Hindi Book Translation & Pen Animation:**
+  - Authors on **Admin** or **Asmanjas Pro+** can publish Original Only, Hindi Only, or Both Versions (`POST /api/v1/books/{id}/translation-jobs`).
+  - Chapters are created immediately as translation starts and streamed batch-by-batch into the Hindi draft; opening the live chapter displays `LiveTranslationWriter` with a line-by-line animated fountain pen cursor (`Watch Live Ch. N ✒️`).
+  - Affected or paused translation jobs automatically retry within **5 seconds** for Admin and Asmanjas Pro+ accounts.
+  - If a Hindi version is rejected by admin, revising and clicking **Resubmit for review** sends it directly back to admin review with its original book settings and audio configuration intact—no re-translation required.
 
 ### 2. Responsive Book Reader (`Library`)
-- **Desktop 2-Page Spread (`lg+`):** Realistic open-book spread with 3D page-turn animations (`book-leaf-flip-next` / `book-leaf-flip-prev`), optional page-flip sound, side `‹` / `›` buttons, and keyboard (`←` / `→`) navigation across both pages and chapters.
-- **Mobile Single-Page View (`< lg`):** Automatically switches to **1 page at a time** on phones and tablets with overflow-safe typography.
-- **Reader Customization:** Readers can customize trim size, font family (`Lora`, `Inter`, Google Fonts), font size (`sm`–`xl`), browse the Table of Contents drawer, manage bookmarks, leave star ratings/reviews, and get AI-powered next-book suggestions.
+- **Desktop 2-Page Spread (`lg+`):** Open-book spread with 3D page-turn animations (`book-leaf-flip-next` / `book-leaf-prev`), optional page-flip sound, `‹` / `›` buttons, and keyboard (`←` / `→`) navigation.
+- **Mobile Single-Page View (`< lg`):** Automatically switches to **1 page at a time** on phones and tablets.
+- **Hindi Identification & Bookmarks:** Hindi books display a transparent frosted **`HINDI`** pill next to the top-right `BookmarkMenuButton` on cover cards; readers can bookmark books or follow authors, customize fonts/trim sizes, leave star ratings/reviews, and get AI recommendations.
 
-### 3. Audiobooks, Neural Narration & Ephemeral Voice Cloning
-- **Library-Style Audiobook Catalog:** Matches the Library layout with cover art, genre filters, search, star ratings, and instant **▶ Play** right from the card in the Author's or Admin's chosen voice—or click any card to open the full Book Reader & Voice Studio.
-- **Book-Reader Audio Interface with Synced Highlighting:**
-  - Displays the audiobook inside the 2-page desktop spread / 1-page mobile reader.
-  - **60fps Word-by-Word Highlighting:** Synchronized to `<audio>` playback (`requestAnimationFrame` + syllable/punctuation-weighted word offsets) across all playback speeds (`0.75x`, `1x`, `1.25x`, `1.5x`, `2x`).
-  - **Auto Page & Chapter Flipping:** Automatically triggers the 3D page-turn animation and continues reading the next page/chapter when the highlighter reaches the end of a page.
-- **5 Expressive Neural Voices (Pre-Saved Per Page):**
-  - `Female · narrator` (`en-US-AvaMultilingualNeural`)
-  - `Female · whisper` (`en-US-EmmaNeural` soft/whisper profile)
-  - `Male · angry` (`en-US-GuyNeural` intense/dramatic profile)
-  - `Male · narrator 1` (`en-US-AndrewMultilingualNeural`)
-  - `Male · narrator 2` (`en-US-BrianMultilingualNeural` deep resonant profile)
-- **Pre-Generation Gate & Grayscale-to-Color Reveal:** When a book is published with listening enabled (or when listening is enabled by the Author/Admin), the backend pre-generates all pages across all 5 voices into disk storage (`status = "processing"` with live `pregen_done / pregen_total` progress). Until 100% ready, the card renders in **black & white** and playback is locked; once ready, it smoothly transitions to **full color** and plays with zero page-to-page pauses.
-- **10-Second Ephemeral Voice Cloning (`Reverb-TTS`):** Users can record (browser 16-bit PCM `.wav`) or upload a ~10s voice clip with matching transcript text. The raw recording is used once to synthesize cloned narration and **immediately deleted**; cloned playback expires automatically after **3 hours** (`410 Gone`).
-- **Ratings, Feedback & AI Recommendations:** Users can rate audiobooks (`1–5 ★`), send `+ve` / `-ve` feedback, and receive AI recommendations strictly from available audiobooks based on user profile genres and current book.
+### 3. Audiobooks, Neural Narration, Background Music & Voice Cloning
+- **Audiobook Catalog & Bookmarks:** Matches the Library layout with cover art, transparent frosted **`HINDI`** tags beside the top-right bookmark icon for Hindi-voiced audiobooks, genre filters, search, star ratings, and instant **▶ Play** from cards.
+- **60fps Word-by-Word Highlighting & Auto Page Flip:** Synchronized to `<audio>` playback (`requestAnimationFrame` + syllable/punctuation-weighted offsets) across `0.75x`–`2x` speeds with automatic 3D page & chapter turns.
+- **Neural Voices (English & Hindi):**
+  - **English (`edge-tts`):** `Female · narrator`, `Female · whisper`, `Male · angry`, `Male · narrator 1`, `Male · narrator 2`.
+  - **Hindi (`Speechify` with automatic `edge-tts` fallback):** `Mihika (Hindi · Female)` (`hi-IN-SwaraNeural`) and `Kathan (Hindi · Male)` (`hi-IN-MadhurNeural`).
+- **Background Music Mixing & Listener Control:** Authors and admins can attach a background music track, adjust its volume slider, and preview narration + looping background music simultaneously before publishing. Listeners can toggle **♪ Stop Bg Music** / **🔇 Music Off** anytime during playback to hear only the narrator.
+- **Pre-Generation Gate & Grayscale-to-Color Reveal:** Public audiobooks pre-generate pages into disk storage (`status = "processing"` with live progress); cards smoothly transition from grayscale to full color once ready.
+- **10-Second Ephemeral Voice Cloning (`Reverb-TTS` / `Pocket-TTS`):** Record or upload a ~10s voice clip with matching transcript text; the raw sample is deleted immediately after synthesis and cloned sessions expire after **3 hours** (`410 Gone`).
 
-### 4. Studio Music Player & Personal Music Library
-- **Persistent Mini-Player:** Accessible from the top nav (**Music**), Studio, and Private Diary; persists across route/chapter switches and clears on sign-out.
-- **Admin's Choice (Curated Playlists):** Folder-backed curated collections organized by genre/mood, passphrase-gated for standard users (`POST /api/v1/music/admin-choice/unlock`) and automatically unlocked for admins.
-- **Personal Library & Playlists:** Upload `MP3`, `WAV`, `M4A/AAC`, `OGG`, or `FLAC` tracks with magic-byte verification, custom playlists, shuffle/repeat, and playback history.
+### 4. Persistent Studio Music Player
+- **Cross-Route Mini-Player:** Accessible from the top nav (**Music**), Studio, and Private Diary; persists across route/chapter switches and clears on sign-out.
+- **30-Day Signed Stream URLs & Auto-Refresh:** Signed `/api/v1/music/stream/...` tokens carry a 30-day TTL, and `MusicPlayerContext` automatically refreshes stream URLs via `/api/v1/music/stream-url/{source}/{track_id}` if playback ever encounters an expired link.
+- **Curated, Personal & Spotify Playback:** Folder-backed `Admin's Choice` playlists (passphrase-gated for standard users), personal audio uploads (`MP3`, `WAV`, `M4A/AAC`, `OGG`, `FLAC`), custom playlists, shuffle/repeat, and optional Spotify OAuth playback.
 
 ### 5. Private Encrypted Diary
-- Encrypted-at-rest personal journal entries (Fernet / `cryptography`) with search, mood/tag filters, autosave, and Studio mini-player integration.
+- Encrypted-at-rest personal journal entries (`cryptography` Fernet) with search, mood/tag filters, autosave, and Studio mini-player integration.
 
 ### 6. Authentication, Subscriptions & Admin Dashboard
 - **Authentication:** Argon2 password hashing (`argon2-cffi`), JWT access/refresh tokens (`pyjwt`), and Google OAuth onboarding.
-- **Admin Dashboard:** Publication approval/revision queue, reported content moderation, curated music management, audiobook listening management, and user management (search, suspend/unsuspend, delete).
+- **Subscriptions & Entitlements:** `free`, `pro` (`Creator Pro`), and `studio` (`Studio Plus`) plans governing Pro+ AI & translation features.
+- **Admin Dashboard:** Single-admin full control—publication approval/rejection (including admin's own books), cover/theme change approvals, reported content moderation, curated music management, audiobook listening & voice overrides, and user management.
 
 ---
 
 ## System Architecture & Flow Diagrams
 
-### 1. High-Level Architecture
+### 1. High-Level AI-Full-Stack Architecture
 
 ```mermaid
 flowchart LR
     Client["React 18 + TypeScript + Vite\n(Tiptap, TanStack Query, Tailwind)"]
     Worker["Web Worker\n(@huggingface/transformers Whisper)"]
-    API["FastAPI Backend (/api/v1/*)\nAuth, Books, Library, Audiobooks, Music, Diary, Admin"]
+    API["FastAPI Backend (/api/v1/*)\nAuth, Books, Library, Audiobooks, Music, Diary, AI, Admin"]
     DB[("PostgreSQL\nSQLAlchemy 2 + Alembic")]
-    Storage[("Object / Local Storage\nCovers, Music, Page Audio & Hashes")]
-    TTS["TTS Providers\nEdge-TTS (5 Neural Voices)\nReverb-TTS (10s Voice Cloning)"]
+    Storage[("Local / Cloudinary Storage\nCovers, Music, Page Audio & Hashes")]
+    Gemini["Google AI Studio (Gemini)\nHindi Book Translation & AI Editor"]
+    TTS["Neural TTS Providers\nEdge-TTS (EN + HI Fallback)\nSpeechify (HI) · Reverb/Pocket-TTS (Clone)"]
 
     Client -->|"REST + Blob Streaming (Axios)"| API
     Client <-->|"On-Device Dictation"| Worker
     API --> DB
     API --> Storage
+    API --> Gemini
     API --> TTS
 ```
 
-### 2. Publishing & Audiobook Pre-Generation Flow
+### 2. Live Hindi Book Translation & Resubmission Flow
 
 ```mermaid
 flowchart TD
-    A["Author writes chapters in Studio"] --> B["Submit for Publication\n(Optional: Enable Listening + Voice)"]
-    B --> C["Admin Reviews & Approves"]
-    C --> D["Immutable PublishedEdition Created"]
-    D -->|"audiobook_enabled = true\n(or Author/Admin Enables Listening)"| E["Audiobook status = 'processing'\nCard shown in Grayscale + Progress %"]
-    E --> F["Background Batch Pre-Generation\nAll Pages × All 5 Neural Voices (.mp3/.wav + .hash)"]
-    F --> G["100% Saved on Disk\nstatus = 'ready'"]
-    G --> H["Card animates Grayscale → Full Color\nLibrary Listen & Audiobook Play Unlocked"]
+    A["Author clicks Translate & Publish (Pro+ / Admin)"] --> B["Draft Hindi Book + Chapters Created Incrementally"]
+    B --> C["Batch Translation via Google Gemini\n(Strict Index & Devanagari Validation)"]
+    C --> D["Author Opens Hindi Chapter\nLiveTranslationWriter Animates Pen Line-by-Line"]
+    C -->|"Error or Pause (Pro+ / Admin)"| E["Auto-Retry After 5 Seconds"]
+    E --> C
+    C --> F["Submitted for Admin Review"]
+    F -->|"If Rejected & Revised"| G["One-Click Resubmit\nDirect to Admin with Original Settings"]
 ```
 
 ### 3. Ephemeral 10s Voice Cloning Flow
@@ -101,7 +118,7 @@ flowchart TD
 sequenceDiagram
     participant U as Browser (VoiceSelectorPanel)
     participant API as FastAPI (/audiobooks/{id}/clone-session)
-    participant R as Reverb-TTS
+    participant R as Reverb-TTS / Pocket-TTS
     participant FS as Ephemeral Storage (3h TTL)
 
     U->>U: Record 10s 16-bit PCM .wav + Transcript
@@ -127,8 +144,9 @@ sequenceDiagram
 - **Framework & Server:** Python 3.12+, `fastapi`, `uvicorn[standard]`
 - **Database & Migrations:** PostgreSQL 15+, `sqlalchemy` (2.x), `alembic`, `psycopg[binary]`
 - **Config & Validation:** `pydantic-settings`, `email-validator`
-- **Auth & Security:** `argon2-cffi`, `pyjwt`, `cryptography` (Fernet diary encryption)
-- **TTS & Audio:** `edge-tts` (expressive neural preset voices), `reverb-tts` + `soundfile` + `numpy` + `torch` (10s zero-shot voice cloning), Windows SAPI5 / OpenAI-compatible fallback
+- **Auth & Security:** `argon2-cffi`, `pyjwt`, `cryptography` (Fernet diary & token encryption)
+- **AI & Translation:** Google AI Studio Gemini REST / `google-genai` (`TRANSLATE_KEY`, `GOOGLE_API_KEY`) with OpenAI-compatible secondary AI gateway
+- **TTS & Audio:** `edge-tts` (English + Hindi fallback voices), `speechify-api` (Hindi voices), `reverb-tts` / `pocket-tts` + `soundfile` + `numpy` + `torch` (10s zero-shot voice cloning)
 - **HTTP & Testing:** `httpx`, `pytest`
 
 ### Frontend
@@ -147,27 +165,27 @@ Asmanjas/
 ├── backend/
 │   ├── alembic/                     # Versioned PostgreSQL migrations
 │   ├── app/
-│   │   ├── core/                    # Config (.env), JWT/Argon2 security, Fernet encryption,
-│   │   │                            # dependencies, object storage, TTS providers (Edge-TTS & Reverb-TTS)
+│   │   ├── core/                    # Config (.env), prompts, JWT/Argon2 security, Fernet encryption,
+│   │   │                            # music storage, TTS providers (Edge-TTS, Speechify, Reverb/Pocket-TTS)
 │   │   ├── db/                      # SQLAlchemy declarative Base & SessionLocal
 │   │   ├── models/                  # ORM models (User, Book, Chapter, Publication, Diary, Music, Audiobook)
-│   │   ├── routers/                 # FastAPI routers (/api/v1/auth, books, chapters, library,
-│   │   │                            # reading, reviews, community, music, audiobooks, diary, ai, dashboard)
+│   │   ├── routers/                 # FastAPI routers (/api/v1/auth, books, chapters, library, reading,
+│   │   │                            # reviews, community, music, audiobooks, diary, ai, dashboard, publishing, subscriptions)
 │   │   ├── schemas/                 # Pydantic request/response schemas
-│   │   ├── services/                # Business logic & background pre-generation services
+│   │   ├── services/                # Translation, AI, publishing, audiobook, music, and entitlement services
 │   │   ├── tests/                   # Pytest integration & feature tests
-│   │   └── main.py                  # FastAPI app factory, CORS, static covers, startup warmup
+│   │   └── main.py                  # FastAPI app factory, CORS, static covers, startup warmup & job resume
 │   ├── static/covers/               # Static book cover assets
-│   ├── storage/                     # Local storage (audiobooks, music, uploads, ephemeral clone sessions)
+│   ├── storage/                     # Runtime local storage (gitignored: audiobooks, music, ephemeral clones)
 │   ├── .env.example                 # Environment template
 │   └── requirements.txt             # Backend Python dependencies
 ├── frontend/
 │   ├── src/
 │   │   ├── api/                     # Typed Axios API clients & React Query hooks
 │   │   ├── assets/                  # Logos, illustrations, and media assets
-│   │   ├── components/              # Reusable UI (common, layout, studio, library, audiobooks, music)
+│   │   ├── components/              # Reusable UI (common, layout, editor, library, audiobooks, music)
 │   │   ├── context/                 # AuthContext, ThemeContext, ToastContext, MusicPlayerContext
-│   │   ├── data/                    # Book trim sizes & Google Fonts metadata
+│   │   ├── data/                    # Book trim sizes, page themes & Google Fonts metadata
 │   │   ├── hooks/                   # Autosave, dictation, and custom hooks
 │   │   ├── pages/                   # Route pages (Home, Studio, Library, Reader, Audiobooks, Music, Diary, Admin)
 │   │   ├── types/                   # TypeScript & OpenAPI-generated types
@@ -182,12 +200,13 @@ Asmanjas/
 ## How Core Workflows Function
 
 1. **Page Pagination Parity (`paginateChapter.ts` ↔ `_paginate_chapter_texts`):**
-   - Both the frontend reader and backend audiobook pre-generator split each chapter's Tiptap JSON using identical budgets (`151` words on Page 1 to account for the Chapter title header, `210` words on subsequent pages).
+   - Both the frontend reader and backend audiobook pre-generator split each chapter's Tiptap JSON using identical budgets (`151` words on Page 1 to account for the chapter title header, `210` words on subsequent pages).
    - Each pre-generated page audio file is paired with a 16-char SHA-256 `.hash` sidecar (`ch_{ch}_p_{page}.hash`) so cached audio always matches the exact words rendered on that page.
 2. **Word-Level Highlight Synchronization:**
-   - During playback, a `requestAnimationFrame` loop reads `audio.currentTime / audio.duration` (which automatically scales with `audio.playbackRate` at `0.75x`–`2x`) and maps progress against cumulative character + punctuation-pause weights (`getPageWordCumulativeOffsets`) with monotonic progression and zero layout-shift CSS.
-3. **Curated Music Unlocking:**
-   - Curated playlists under `Admin's Choice` require admins or an unlock token issued by `POST /api/v1/music/admin-choice/unlock` using `MUSIC_CURATED_UNLOCK_PASSWORD` from `backend/app/core/config.py` (or `.env`).
+   - During playback, a `requestAnimationFrame` loop reads `audio.currentTime / audio.duration` (scaling with `audio.playbackRate` at `0.75x`–`2x`) and maps progress against cumulative character + punctuation-pause weights (`getPageWordCumulativeOffsets`) with monotonic progression.
+3. **Curated Music Unlocking & Stream Renewal:**
+   - Curated playlists under `Admin's Choice` require admin access or an unlock token issued by `POST /api/v1/music/admin-choice/unlock`.
+   - Stream tokens remain valid for 30 days and auto-refresh via `GET /api/v1/music/stream-url/{source}/{track_id}` if a queued URL expires.
 
 ---
 
@@ -217,22 +236,25 @@ pip install -r requirements.txt
 pip install edge-tts
 ```
 
-Create `.env` from `.env.example` and configure your database and secrets:
+Create `.env` from `.env.example` and configure your database and keys:
 ```bash
 # Windows PowerShell: Copy-Item .env.example .env
 cp .env.example .env
 ```
-Update `backend/.env` with at least:
+Update `backend/.env` with your values:
 - `DATABASE_URL=postgresql+psycopg://postgres:<password>@localhost:5432/asmanjas`
 - `JWT_SECRET_KEY=<your-strong-random-secret>`
-- `DIARY_ENCRYPTION_KEY=<fernet-or-secret-key>`
+- `GOOGLE_API_KEY=<your-google-ai-studio-key>`
+- `TRANSLATE_KEY=<your-google-ai-studio-key>` (for Hindi book translation)
+- `SPEECHIFY_KEY=<your-speechify-key>` (optional; Hindi TTS automatically falls back to `edge-tts` if unavailable)
+- `HF_TOKEN=<your-huggingface-token>` (optional; for Pocket-TTS voice cloning)
 
 Run database migrations and start the backend server:
 ```bash
 alembic upgrade head
 python -m uvicorn app.main:app --port 8000
 ```
-> **Note:** On startup, the backend automatically warms up any incomplete public audiobook caches in the background and preloads `Reverb-TTS` (for 10s voice cloning) in offline cache mode once downloaded.
+> **Note:** On startup, the backend resumes any interrupted translation jobs, warms up incomplete public audiobook caches in the background, and preloads TTS voice cloning models.
 
 ### 3. Frontend Setup
 Open a new terminal in `frontend/`:
@@ -241,7 +263,7 @@ cd frontend
 npm install
 npm run dev
 ```
-The frontend dev server runs at `http://localhost:5173` and proxies/connects to the backend at `http://127.0.0.1:8000`.
+The frontend dev server runs at `http://localhost:5173` and connects to the backend at `http://127.0.0.1:8000`.
 
 ---
 
