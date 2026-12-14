@@ -10,3 +10,4 @@ argon2-cffi	#Password hashing (your spec requires Argon2)
 pyjwt	#Creating and verifying JWT tokens
 httpx	#Calls the external LLM API (and powers FastAPI's test client)
 pytest	#Test runner
+reverb-tts #tts
