@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#142419"/>
+      <stop offset="100%" stop-color="#284B32"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#A7F3D0" stop-opacity="0.05"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="560" rx="14" fill="url(#bg)"/>
+  <rect x="18" y="18" width="364" height="524" rx="8" fill="none" stroke="#A7F3D0" stroke-width="1.2" opacity="0.45"/>
+  <text x="200" y="52" text-anchor="middle" fill="#A7F3D0" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="3">DYSTOPIAN</text>
+  
+          <text x="200" y="90" text-anchor="middle" fill="#FAF7F2" font-family="Georgia, serif" font-size="26" font-weight="700">The Last</text>
+          <text x="200" y="122" text-anchor="middle" fill="#FAF7F2" font-family="Georgia, serif" font-size="26" font-weight="700">Seed Vault</text>
+        
+  <g>
+          <path d="M110 310 A90 90 0 0 1 290 310 Z" fill="#A7F3D0" opacity="0.12" stroke="#A7F3D0" stroke-width="2"/>
+          <path d="M200 300 C200 245 235 210 250 185 C215 190 190 220 200 300 Z" fill="#6EE7B7" opacity="0.85"/>
+          <path d="M200 300 C200 255 168 230 155 210 C185 215 205 240 200 300 Z" fill="#34D399" opacity="0.75"/>
+        </g>
+  <line x1="120" y1="435" x2="280" y2="435" stroke="#A7F3D0" stroke-width="1" opacity="0.5"/>
+  <text x="200" y="470" text-anchor="middle" fill="#FAF7F2" font-family="system-ui, sans-serif" font-size="15" font-weight="500" opacity="0.92">Aditya prasad Barik</text>
+  <text x="200" y="512" text-anchor="middle" fill="#A7F3D0" font-family="Georgia, serif" font-size="11" letter-spacing="2" opacity="0.7">ASMANJAS EDITION</text>
+</svg>
