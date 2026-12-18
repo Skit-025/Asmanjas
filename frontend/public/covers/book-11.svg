@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2B1118"/>
+      <stop offset="100%" stop-color="#5C2232"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBCFE8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FBCFE8" stop-opacity="0.05"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="560" rx="14" fill="url(#bg)"/>
+  <rect x="18" y="18" width="364" height="524" rx="8" fill="none" stroke="#FBCFE8" stroke-width="1.2" opacity="0.45"/>
+  <text x="200" y="52" text-anchor="middle" fill="#FBCFE8" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="3">DRAMA</text>
+  
+          <text x="200" y="90" text-anchor="middle" fill="#FAF7F2" font-family="Georgia, serif" font-size="26" font-weight="700">The Violinist</text>
+          <text x="200" y="122" text-anchor="middle" fill="#FAF7F2" font-family="Georgia, serif" font-size="26" font-weight="700">of Old Shimla</text>
+        
+  <g>
+          <path d="M200 135 C175 160 175 190 190 210 C165 230 160 275 200 305 C240 275 235 230 210 210 C225 190 225 160 200 135 Z" fill="#FBCFE8" opacity="0.16" stroke="#FBCFE8" stroke-width="2"/>
+          <line x1="200" y1="120" x2="200" y2="330" stroke="#FBCFE8" stroke-width="2"/>
+          <line x1="150" y1="255" x2="265" y2="195" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="200" cy="245" r="7" fill="#FBCFE8"/>
+        </g>
+  <line x1="120" y1="435" x2="280" y2="435" stroke="#FBCFE8" stroke-width="1" opacity="0.5"/>
+  <text x="200" y="470" text-anchor="middle" fill="#FAF7F2" font-family="system-ui, sans-serif" font-size="15" font-weight="500" opacity="0.92">Aditya prasad Barik</text>
+  <text x="200" y="512" text-anchor="middle" fill="#FBCFE8" font-family="Georgia, serif" font-size="11" letter-spacing="2" opacity="0.7">ASMANJAS EDITION</text>
+</svg>
