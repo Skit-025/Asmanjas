@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1610"/>
+      <stop offset="100%" stop-color="#5C3A21"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E8B86D" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#E8B86D" stop-opacity="0.05"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="560" rx="14" fill="url(#bg)"/>
+  <rect x="18" y="18" width="364" height="524" rx="8" fill="none" stroke="#E8B86D" stroke-width="1.2" opacity="0.45"/>
+  <text x="200" y="52" text-anchor="middle" fill="#E8B86D" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="3">HISTORICAL FICTION</text>
+  
+          <text x="200" y="90" text-anchor="middle" fill="#FAF7F2" font-family="Georgia, serif" font-size="26" font-weight="700">The Clockmaker</text>
+          <text x="200" y="122" text-anchor="middle" fill="#FAF7F2" font-family="Georgia, serif" font-size="26" font-weight="700">of Varanasi</text>
+        
+  <g>
+          <circle cx="200" cy="230" r="88" fill="none" stroke="#E8B86D" stroke-width="2.5" opacity="0.85"/>
+          <circle cx="200" cy="230" r="68" fill="none" stroke="#E8B86D" stroke-width="1" stroke-dasharray="6 5" opacity="0.6"/>
+          <circle cx="200" cy="230" r="10" fill="#E8B86D"/>
+          <line x1="200" y1="230" x2="200" y2="165" stroke="#E8B86D" stroke-width="3" stroke-linecap="round"/>
+          <line x1="200" y1="230" x2="246" y2="250" stroke="#F4D799" stroke-width="2" stroke-linecap="round"/>
+          <path d="M60 360 Q200 330 340 360 L340 390 L60 390 Z" fill="#E8B86D" opacity="0.16"/>
+        </g>
+  <line x1="120" y1="435" x2="280" y2="435" stroke="#E8B86D" stroke-width="1" opacity="0.5"/>
+  <text x="200" y="470" text-anchor="middle" fill="#FAF7F2" font-family="system-ui, sans-serif" font-size="15" font-weight="500" opacity="0.92">SKIT025</text>
+  <text x="200" y="512" text-anchor="middle" fill="#E8B86D" font-family="Georgia, serif" font-size="11" letter-spacing="2" opacity="0.7">ASMANJAS EDITION</text>
+</svg>
