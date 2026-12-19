@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1117"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0.05"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="560" rx="14" fill="url(#bg)"/>
+  <rect x="18" y="18" width="364" height="524" rx="8" fill="none" stroke="#E2E8F0" stroke-width="1.2" opacity="0.45"/>
+  <text x="200" y="52" text-anchor="middle" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="3">HORROR</text>
+  
+          <text x="200" y="106" text-anchor="middle" fill="#FAF7F2" font-family="Georgia, serif" font-size="28" font-weight="700">The Hollow Lighthouse</text>
+        
+  <g>
+          <polygon points="184,330 192,190 208,190 216,330" fill="#CBD5E1" opacity="0.85"/>
+          <rect x="188" y="172" width="24" height="18" fill="#FDE047"/>
+          <polygon points="212,181 340,140 340,225" fill="#FDE047" opacity="0.18"/>
+          <polygon points="188,181 60,140 60,225" fill="#FDE047" opacity="0.18"/>
+          <path d="M70 335 Q135 320 200 335 T330 335" fill="none" stroke="#94A3B8" stroke-width="2"/>
+        </g>
+  <line x1="120" y1="435" x2="280" y2="435" stroke="#E2E8F0" stroke-width="1" opacity="0.5"/>
+  <text x="200" y="470" text-anchor="middle" fill="#FAF7F2" font-family="system-ui, sans-serif" font-size="15" font-weight="500" opacity="0.92">Aditya prasad Barik</text>
+  <text x="200" y="512" text-anchor="middle" fill="#E2E8F0" font-family="Georgia, serif" font-size="11" letter-spacing="2" opacity="0.7">ASMANJAS EDITION</text>
+</svg>
