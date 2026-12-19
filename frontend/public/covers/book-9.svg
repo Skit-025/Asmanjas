@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1F2421"/>
+      <stop offset="100%" stop-color="#354F52"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#CAD2C5" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#CAD2C5" stop-opacity="0.05"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="560" rx="14" fill="url(#bg)"/>
+  <rect x="18" y="18" width="364" height="524" rx="8" fill="none" stroke="#CAD2C5" stroke-width="1.2" opacity="0.45"/>
+  <text x="200" y="52" text-anchor="middle" fill="#CAD2C5" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="3">PHILOSOPHY</text>
+  
+          <text x="200" y="90" text-anchor="middle" fill="#FAF7F2" font-family="Georgia, serif" font-size="26" font-weight="700">Code of</text>
+          <text x="200" y="122" text-anchor="middle" fill="#FAF7F2" font-family="Georgia, serif" font-size="26" font-weight="700">the Quiet Monk</text>
+        
+  <g>
+          <path d="M200 145 A85 85 0 1 1 130 278" fill="none" stroke="#CAD2C5" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+          <circle cx="200" cy="230" r="34" fill="none" stroke="#84A98C" stroke-width="2"/>
+          <circle cx="200" cy="230" r="6" fill="#CAD2C5"/>
+        </g>
+  <line x1="120" y1="435" x2="280" y2="435" stroke="#CAD2C5" stroke-width="1" opacity="0.5"/>
+  <text x="200" y="470" text-anchor="middle" fill="#FAF7F2" font-family="system-ui, sans-serif" font-size="15" font-weight="500" opacity="0.92">Aditya prasad Barik</text>
+  <text x="200" y="512" text-anchor="middle" fill="#CAD2C5" font-family="Georgia, serif" font-size="11" letter-spacing="2" opacity="0.7">ASMANJAS EDITION</text>
+</svg>
