@@ -1,0 +1,34 @@
+databases:
+  - name: asmanjas-db
+    databaseName: asmanjas
+    user: asmanjas
+    plan: free
+
+services:
+  - type: web
+    name: asmanjas-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.9"
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: asmanjas-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        value: "~recursive/flint-latest:free"
+      - key: AI_BASE_URL
+        value: "https://openrouter.ai/api/v1"
+      - key: CORS_ORIGINS
+        sync: false
